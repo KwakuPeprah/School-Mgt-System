@@ -41,18 +41,19 @@
             this.txtStudentId = new System.Windows.Forms.TextBox();
             this.txtFullName = new System.Windows.Forms.TextBox();
             this.comboGender = new System.Windows.Forms.ComboBox();
-            this.dateDOB = new System.Windows.Forms.ComboBox();
             this.comboNationality = new System.Windows.Forms.ComboBox();
             this.comboBatch = new System.Windows.Forms.ComboBox();
             this.comboLevel = new System.Windows.Forms.ComboBox();
             this.comboHealth = new System.Windows.Forms.ComboBox();
-            this.dateRegistered = new System.Windows.Forms.ComboBox();
             this.btnSave = new System.Windows.Forms.Button();
             this.butReport = new System.Windows.Forms.Button();
             this.butDelete = new System.Windows.Forms.Button();
             this.butExit = new System.Windows.Forms.Button();
             this.btnUpdate = new System.Windows.Forms.Button();
             this.butSearch = new System.Windows.Forms.Button();
+            this.dateDOB = new System.Windows.Forms.DateTimePicker();
+            this.dateReg = new System.Windows.Forms.DateTimePicker();
+            this.txtsearch = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // label1
@@ -179,15 +180,6 @@
             this.comboGender.TabIndex = 13;
             this.comboGender.SelectedIndexChanged += new System.EventHandler(this.comboGender_SelectedIndexChanged);
             // 
-            // dateDOB
-            // 
-            this.dateDOB.FormattingEnabled = true;
-            this.dateDOB.Location = new System.Drawing.Point(548, 223);
-            this.dateDOB.Name = "dateDOB";
-            this.dateDOB.Size = new System.Drawing.Size(226, 24);
-            this.dateDOB.TabIndex = 14;
-            this.dateDOB.SelectedIndexChanged += new System.EventHandler(this.dateDOB_SelectedIndexChanged);
-            // 
             // comboNationality
             // 
             this.comboNationality.FormattingEnabled = true;
@@ -221,14 +213,6 @@
             this.comboHealth.Size = new System.Drawing.Size(144, 24);
             this.comboHealth.TabIndex = 18;
             // 
-            // dateRegistered
-            // 
-            this.dateRegistered.FormattingEnabled = true;
-            this.dateRegistered.Location = new System.Drawing.Point(548, 401);
-            this.dateRegistered.Name = "dateRegistered";
-            this.dateRegistered.Size = new System.Drawing.Size(226, 24);
-            this.dateRegistered.TabIndex = 19;
-            // 
             // btnSave
             // 
             this.btnSave.BackColor = System.Drawing.SystemColors.AppWorkspace;
@@ -245,7 +229,7 @@
             // 
             this.butReport.BackColor = System.Drawing.SystemColors.AppWorkspace;
             this.butReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.butReport.Location = new System.Drawing.Point(387, 564);
+            this.butReport.Location = new System.Drawing.Point(207, 564);
             this.butReport.Name = "butReport";
             this.butReport.Size = new System.Drawing.Size(149, 81);
             this.butReport.TabIndex = 22;
@@ -257,7 +241,7 @@
             // 
             this.butDelete.BackColor = System.Drawing.SystemColors.AppWorkspace;
             this.butDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.butDelete.Location = new System.Drawing.Point(751, 463);
+            this.butDelete.Location = new System.Drawing.Point(548, 463);
             this.butDelete.Name = "butDelete";
             this.butDelete.Size = new System.Drawing.Size(149, 81);
             this.butDelete.TabIndex = 23;
@@ -269,7 +253,7 @@
             // 
             this.butExit.BackColor = System.Drawing.SystemColors.AppWorkspace;
             this.butExit.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.butExit.Location = new System.Drawing.Point(574, 564);
+            this.butExit.Location = new System.Drawing.Point(703, 564);
             this.butExit.Name = "butExit";
             this.butExit.Size = new System.Drawing.Size(149, 81);
             this.butExit.TabIndex = 25;
@@ -293,7 +277,7 @@
             // 
             this.butSearch.BackColor = System.Drawing.SystemColors.AppWorkspace;
             this.butSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.butSearch.Location = new System.Drawing.Point(574, 463);
+            this.butSearch.Location = new System.Drawing.Point(703, 463);
             this.butSearch.Name = "butSearch";
             this.butSearch.Size = new System.Drawing.Size(149, 81);
             this.butSearch.TabIndex = 27;
@@ -301,23 +285,46 @@
             this.butSearch.UseVisualStyleBackColor = false;
             this.butSearch.Click += new System.EventHandler(this.butSearch_Click);
             // 
+            // dateDOB
+            // 
+            this.dateDOB.Location = new System.Drawing.Point(548, 226);
+            this.dateDOB.Name = "dateDOB";
+            this.dateDOB.Size = new System.Drawing.Size(226, 22);
+            this.dateDOB.TabIndex = 28;
+            this.dateDOB.ValueChanged += new System.EventHandler(this.dateDOB_ValueChanged);
+            // 
+            // dateReg
+            // 
+            this.dateReg.Location = new System.Drawing.Point(548, 403);
+            this.dateReg.Name = "dateReg";
+            this.dateReg.Size = new System.Drawing.Size(200, 22);
+            this.dateReg.TabIndex = 29;
+            // 
+            // txtsearch
+            // 
+            this.txtsearch.Location = new System.Drawing.Point(371, 595);
+            this.txtsearch.Name = "txtsearch";
+            this.txtsearch.Size = new System.Drawing.Size(193, 22);
+            this.txtsearch.TabIndex = 30;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1101, 669);
+            this.Controls.Add(this.txtsearch);
+            this.Controls.Add(this.dateReg);
+            this.Controls.Add(this.dateDOB);
             this.Controls.Add(this.butSearch);
             this.Controls.Add(this.btnUpdate);
             this.Controls.Add(this.butExit);
             this.Controls.Add(this.butDelete);
             this.Controls.Add(this.butReport);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.dateRegistered);
             this.Controls.Add(this.comboHealth);
             this.Controls.Add(this.comboLevel);
             this.Controls.Add(this.comboBatch);
             this.Controls.Add(this.comboNationality);
-            this.Controls.Add(this.dateDOB);
             this.Controls.Add(this.comboGender);
             this.Controls.Add(this.txtFullName);
             this.Controls.Add(this.txtStudentId);
@@ -353,18 +360,19 @@
         private System.Windows.Forms.TextBox txtStudentId;
         private System.Windows.Forms.TextBox txtFullName;
         private System.Windows.Forms.ComboBox comboGender;
-        private System.Windows.Forms.ComboBox dateDOB;
         private System.Windows.Forms.ComboBox comboNationality;
         private System.Windows.Forms.ComboBox comboBatch;
         private System.Windows.Forms.ComboBox comboLevel;
         private System.Windows.Forms.ComboBox comboHealth;
-        private System.Windows.Forms.ComboBox dateRegistered;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.Button butReport;
         private System.Windows.Forms.Button butDelete;
         private System.Windows.Forms.Button butExit;
         private System.Windows.Forms.Button btnUpdate;
         private System.Windows.Forms.Button butSearch;
+        private System.Windows.Forms.DateTimePicker dateDOB;
+        private System.Windows.Forms.DateTimePicker dateReg;
+        private System.Windows.Forms.TextBox txtsearch;
     }
 }
 

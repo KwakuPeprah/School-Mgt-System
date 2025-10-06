@@ -52,18 +52,18 @@ namespace KLERVA_KIDS
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            string query = "INSERT INTO Klever_Master_Table (Full_Name, Gender, Date_Of_Birth, Nationality, Level, Batch, Health_Status, Date_Registerd) VALUES (@FullName, @Gender, @DOB, @Nationality, @Level, @Batch, @HealthStatus, @DateReg)";
+            string query = "INSERT INTO Klever_Master_Table (Full_Name, Gender, Date_Of_Birth, Nationality, Level, Batch, Health_Status, Date_Registered) VALUES (@FullName, @Gender, @DOB, @Nationality, @Level, @Batch, @HealthStatus, @Date_Registered)";
 
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.AddWithValue("@FullName", txtFullName.Text);
                 cmd.Parameters.AddWithValue("@Gender", comboGender.Text);
-                cmd.Parameters.AddWithValue("DOB", dateDOB.Text);
+                cmd.Parameters.AddWithValue("DOB", dateDOB.Value);
                 cmd.Parameters.AddWithValue("@Nationality", comboNationality.Text);
                 cmd.Parameters.AddWithValue("@Level", comboLevel.Text);
                 cmd.Parameters.AddWithValue("@Batch", comboBatch.Text);
                 cmd.Parameters.AddWithValue("@HealthStatus", comboHealth.Text);
-                cmd.Parameters.AddWithValue("@DateReg", dateRegistered.Text);
+                cmd.Parameters.AddWithValue("@Date_Registered", dateReg.Value);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -79,7 +79,7 @@ namespace KLERVA_KIDS
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            string query = "UPDATE Klever_Master_Table SET Full_Name=@FullName, Gender=@Gender, Date_Of_Birth=@DOB, Nationality=@Nationality, Level=@Level, Batch=@Batch, Health_Status=@HealthStatus, Date_Registered=DateReg WHERE Student_Id=@Id";
+            string query = "UPDATE Klever_Master_Table SET Full_Name=@FullName, Gender=@Gender, Date_Of_Birth=@DOB, Nationality=@Nationality, Level=@Level, Batch=@Batch, Health_Status=@HealthStatus, Date_Registered=@Date_Registered WHERE Student_Id=@Id";
 
             using (SqlCommand cmd = new SqlCommand(@query, conn))
             {
@@ -90,7 +90,9 @@ namespace KLERVA_KIDS
                 cmd.Parameters.AddWithValue("@Level", comboLevel.Text);
                 cmd.Parameters.AddWithValue("@Batch", comboBatch.Text);
                 cmd.Parameters.AddWithValue("@HealthStatus", comboHealth.Text);
+                cmd.Parameters.AddWithValue("@Date_Registered", dateReg.Value);
                 cmd.Parameters.AddWithValue("@Id", txtStudentId.Text);
+                
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -114,11 +116,12 @@ namespace KLERVA_KIDS
                 {
                     txtFullName.Text = reader["Full_Name"].ToString();
                     comboGender.Text = reader["Gender"].ToString();
-                    dateDOB.SelectedValue = Convert.ToDateTime(reader["Date_Of_Birth"]);
+                    dateDOB.Value = Convert.ToDateTime(reader["Date_Of_Birth"]);
                     comboNationality.Text = reader["Nationality"].ToString();
                     comboLevel.Text = reader["Level"].ToString();
                     comboBatch.Text = reader["Batch"].ToString();
-                    dateRegistered.SelectedValue = Convert.ToDateTime(reader["Date Registered"]);
+                    comboHealth.Text = reader["Health_Status"].ToString();
+                    dateReg.Value = Convert.ToDateTime(reader["Date_Registered"]);
                 }
                 else
                 {
@@ -130,7 +133,7 @@ namespace KLERVA_KIDS
 
         private void butDelete_Click(object sender, EventArgs e)
         {
-            string query = "DELETE FROM Klever_Master_Table WHERE Student_Id=Id";
+            string query = "DELETE FROM Klever_Master_Table WHERE Student_Id=@Id";
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.AddWithValue("@Id", txtStudentId.Text);
@@ -143,7 +146,7 @@ namespace KLERVA_KIDS
 
         private void butReport_Click(object sender, EventArgs e)
         {
-            string inputId = Microsoft.VisualBasic.Interaction.InputBox("Enter Student ID", "Student Report");
+            string inputId = txtsearch.Text;
             string query= "SELECT * FROM Klever_Master_Table WHERE Student_Id=@Id";
 
             using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -171,6 +174,11 @@ namespace KLERVA_KIDS
         private void butExit_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void dateDOB_ValueChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
